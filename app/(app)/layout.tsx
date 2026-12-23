@@ -22,12 +22,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </nav>
           <div className="topbar-right">
             <div className="cash"><span className="muted">Tokens</span><strong>🪙 {user.tokens}</strong></div>
-            <span className="user-chip"><Avatar name={user.username} size={26} />{user.username}</span>
+            <span className="user-chip"><Avatar name={user.username} size={26} /><span className="uname">{user.username}</span></span>
             <form action={logout}><button className="btn btn-ghost sm">Log out</button></form>
           </div>
         </div>
       </header>
       <main className="container page">{children}</main>
+      <nav className="bottom-nav" aria-label="Main">
+        <Link href="/markets"><span>📊</span>Markets</Link>
+        <Link href="/casino" className="bn-casino"><span>🎰</span>Casino{!user.rolled_at && <i className="nav-dot" />}</Link>
+        <Link href="/leaderboard"><span>🏆</span>Leaderboard</Link>
+      </nav>
     </>
   );
 }

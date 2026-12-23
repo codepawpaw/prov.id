@@ -2,14 +2,22 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { q, tx } from '@/lib/db';
-import { ADMIN_PASSWORD, ADMIN_USERNAME, clearAdmin, requireAdmin, setAdmin } from '@/lib/auth';
+import { ADMIN_PASSWORD, ADMIN_USERNAME, checkPassword, clearAdmin, requireAdmin, setAdmin } from '@/lib/auth';
 import { recomputeShares, resolveOutcome, resolveWinner } from '@/lib/market';
 
 export type AdminState = { error?: string; ok?: string } | undefined;
 
 export async function adminLogin(_: AdminState, fd: FormData): Promise<AdminState> {
-  if (fd.get('username') !== ADMIN_USERNAME || fd.get('password') !== ADMIN_PASSWORD)
-    return { error: 'Invalid admin credentials' };
+  const username = String(fd.get('username') ?? '').trim();
+  const password = String(fd.get('password') ?? '');
+  let ok = username === ADMIN_USERNAME && password === ADMIN_PASSWORD;
+  if (!ok) {
+    // Admin accounts stored in the database (prov_admins)
+    const [a] = await q<{ password_hash: string }>(
+      'SELECT password_hash FROM prov_admins WHERE lower(username) = lower($1)', [username]);
+    ok = !!a && checkPassword(password, a.password_hash);
+  }
+  if (!ok) return { error: 'Invalid admin credentials' };
   await setAdmin();
   redirect('/admin');
 }

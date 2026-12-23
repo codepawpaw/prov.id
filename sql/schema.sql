@@ -60,3 +60,11 @@ CREATE INDEX IF NOT EXISTS prov_votes_market_idx ON prov_votes(market_id);
 
 -- How many times the casino popup has been shown on the home page (max 2)
 ALTER TABLE prov_users ADD COLUMN IF NOT EXISTS casino_popups INT NOT NULL DEFAULT 0;
+
+-- Admin accounts for /admin (in addition to ADMIN_USERNAME / ADMIN_PASSWORD env)
+CREATE TABLE IF NOT EXISTS prov_admins (
+  id            SERIAL PRIMARY KEY,
+  username      TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);

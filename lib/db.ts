@@ -10,7 +10,10 @@ const g = globalThis as unknown as { _provPool?: Pool };
 
 function getPool(): Pool {
   if (!g._provPool) {
-    const url = new URL(process.env.DATABASE_URL!);
+    if (!process.env.DATABASE_URL) {
+      throw new Error('DATABASE_URL is not set. Add it to the environment variables (Vercel: Settings → Environment Variables, then redeploy).');
+    }
+    const url = new URL(process.env.DATABASE_URL);
     // Aiven uses its own CA; handle TLS here instead of via sslmode in the URL
     url.searchParams.delete('sslmode');
     g._provPool = new Pool({

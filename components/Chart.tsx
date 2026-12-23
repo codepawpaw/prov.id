@@ -30,7 +30,7 @@ export default async function Chart({ outcomes, range, createdAt }: { outcomes: 
   });
   const t0 = Math.min(start, ...series.map((s) => s[0]?.t ?? now));
 
-  const W = 800, H = 300, PL = 0, PR = 52, PT = 12, PB = 28;
+  const W = 800, H = 300, PL = 0, PR = 64, PT = 12, PB = 28;
   const maxP = Math.max(...series.flat().map((x) => x.p), 0.1);
   const yMax = Math.min(1, Math.max(0.2, Math.ceil((maxP + 0.03) / 0.2) * 0.2)); // ticks on 5% steps
   const ticks = [0, 1, 2, 3, 4].map((i) => (yMax * i) / 4);
@@ -58,7 +58,7 @@ export default async function Chart({ outcomes, range, createdAt }: { outcomes: 
       {ticks.map((tk) => (
         <g key={tk}>
           <line x1={PL} x2={W - PR} y1={y(tk)} y2={y(tk)} className="grid" />
-          <text x={W - PR + 8} y={y(tk) + 4} className="axis">{Math.round(tk * 100)}%</text>
+          <text x={W - 2} y={y(tk) + 4} className="axis" textAnchor="end">{Math.round(tk * 100)}%</text>
         </g>
       ))}
       {xLabels.map((l) => <text key={l.label + l.X} x={l.X} y={H - 6} className="axis" textAnchor="middle">{l.label}</text>)}

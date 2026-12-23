@@ -505,3 +505,108 @@ h2 { font-size: 20px; margin-bottom: 14px; }
   .casino-modal .wheel-stage { width: 290px; height: 290px; --lr: 128px; }
   .casino-modal .wheel { width: 240px; height: 240px; }
 }
+
+/* ===== Mobile ===== */
+.bottom-nav { display: none; }
+@media (max-width: 1000px) {
+  .detail, .lb, .casino-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  input, textarea, select { font-size: 16px; }
+  .container { padding: 0 16px; }
+  .page { padding-top: 16px; padding-bottom: 96px; }
+
+  /* header */
+  .topbar-inner { gap: 10px; height: 56px; }
+  .topbar-right { gap: 10px; }
+  .logo { font-size: 18px; }
+  .cash { flex-direction: row; align-items: center; gap: 6px; font-size: 15px; }
+  .cash .muted { display: none; }
+  .user-chip .uname { display: none; }
+  .topbar .btn.sm { padding: 6px 10px; font-size: 13px; }
+
+  /* bottom tab bar */
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(15, 18, 22, .96); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: #c9d1d9; position: relative; padding: 4px 0; }
+  .bottom-nav a span { font-size: 20px; line-height: 1; }
+  .bottom-nav .bn-casino { color: #ffd54a; }
+  .bottom-nav .nav-dot { top: 2px; right: calc(50% - 18px); }
+
+  /* markets list */
+  .page-head { flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .page-head h1 { font-size: 26px; }
+  .search { width: 100%; max-width: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .market-card { min-height: 0; }
+
+  /* market detail */
+  .detail { gap: 24px; }
+  .detail-head { gap: 12px; margin-bottom: 14px; }
+  .detail-head .thumb { width: 48px !important; height: 48px !important; }
+  .detail-head h1 { font-size: 21px; overflow-wrap: anywhere; }
+  .legend { gap: 14px; font-size: 14px; }
+  .chart .axis { font-size: 24px; }
+  .meta-row { gap: 10px; }
+  .meta { gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .ranges { width: 100%; justify-content: space-between; }
+  .outcome-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 14px 0; }
+  .o-label { font-size: 16px; overflow-wrap: anywhere; }
+  .o-pct { font-size: 24px; }
+  .o-btns { grid-column: 1 / -1; }
+  .o-btns .btn { flex: 1; min-width: 0; padding: 12px 8px; font-size: 15px; }
+  .resolved-tag { grid-column: 1 / -1; text-align: center; }
+  .tabs-line { margin: 20px 0 12px; }
+  .tabs-line a { font-size: 16px; }
+  .holders { grid-template-columns: minmax(0, 1fr) !important; gap: 20px; }
+  .select { min-width: 0; width: 100%; }
+  .trade { padding: 16px; }
+  .trade-sel { font-size: 16px; }
+
+  /* leaderboard */
+  .lb-title { font-size: 32px; margin-bottom: 16px; }
+  .lb-row { grid-template-columns: minmax(0, 1fr) 84px 52px; gap: 8px; padding: 12px 0; }
+  .lb-header { grid-template-columns: 1fr 1fr; row-gap: 10px; }
+  .lb-header .lb-search { grid-column: 1 / -1; }
+  .lb-header > a { text-align: center !important; font-size: 14px; }
+  .lb-user { gap: 10px; }
+  .lb-user .avatar { width: 38px !important; height: 38px !important; }
+  .rank { width: 16px; }
+  .lb-name, .pnl { font-size: 15px; }
+  .wins { padding: 18px; }
+
+  /* casino */
+  .casino-title { font-size: 28px; }
+  .casino-sub { font-size: 14px; }
+  .roll-btn { font-size: 18px; padding: 16px 28px; width: 100%; max-width: 340px; }
+  .casino-side { padding: 18px; }
+
+  /* auth */
+  .auth-page { padding: 20px 16px; gap: 20px; }
+  .auth-card { padding: 20px; }
+
+  /* admin */
+  .admin h2 { font-size: 18px; }
+  .admin .table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .admin .table td, .admin .table th { min-width: 72px; }
+  .admin .table td:nth-child(2) { min-width: 160px; }
+  .grid-form { grid-template-columns: minmax(0, 1fr); }
+  .grid-form .span2 { grid-column: auto; }
+  .form input, .form textarea { width: 100%; min-width: 0; }
+  .pad-lg { padding: 16px; }
+  .inline { flex-wrap: wrap; }
+  .admin .topbar .nav { display: none; }
+}
+@media (max-width: 380px) {
+  .logo { font-size: 16px; }
+  .topbar .btn.sm { padding: 5px 8px; }
+}
+@media (max-width: 760px) {
+  .chart .axis { font-size: 22px; }
+  .admin .table .inline { flex-wrap: nowrap; }
+  .admin .table .inline input[name="label"] { width: 150px; }
+  .admin .table .actions { flex-wrap: nowrap; }
+}
